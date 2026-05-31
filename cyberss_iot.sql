@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Mar 09, 2026 at 11:27 AM
+-- Generation Time: Mar 10, 2026 at 03:47 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -43,7 +43,9 @@ INSERT INTO `alert_logs` (`id`, `device_id`, `message`, `created_at`) VALUES
 (2, 6, 'อุปกรณ์ขาดการติดต่อ (Offline)', '2026-03-09 10:22:16'),
 (3, 6, 'สัญญาณกลับมาออนไลน์ (Back Online)', '2026-03-09 10:23:41'),
 (4, 6, 'อุปกรณ์ขาดการติดต่อ (Offline)', '2026-03-09 10:23:55'),
-(5, 3, 'สัญญาณกลับมาออนไลน์ (Back Online)', '2026-03-09 10:24:32');
+(5, 3, 'สัญญาณกลับมาออนไลน์ (Back Online)', '2026-03-09 10:24:32'),
+(6, 5, 'อุปกรณ์ขาดการติดต่อ (Offline)', '2026-03-10 01:51:47'),
+(7, 5, 'สัญญาณกลับมาออนไลน์ (Back Online)', '2026-03-10 01:52:48');
 
 -- --------------------------------------------------------
 
@@ -111,11 +113,57 @@ CREATE TABLE `devices` (
 --
 
 INSERT INTO `devices` (`id`, `category_id`, `name`, `location`, `image`, `ip_address`, `port`, `slave_id`, `status`, `mode`, `alert_min`, `alert_max`, `is_active`, `created_at`, `last_seen`) VALUES
-(1, 1, 'Main Meter (MDB)', 'ไม่ระบุ', 'default.png', '192.168.1.254', 502, 1, 'Offline', 'real', 0, 0, 0, '2026-03-06 03:00:00', NULL),
-(2, 2, 'Chiller Plant A', 'ไม่ระบุ', 'default.png', '192.168.1.255', 502, 1, 'Offline', 'real', 0, 0, 0, '2026-03-06 03:00:00', NULL),
-(3, 1, 'meter mpr-45s', 'ไม่ระบุ', 'dev_1772772564_828.jpg', '192.168.2.254', 502, 1, 'Online', 'mock', 0, 0, 0, '2026-03-06 03:51:23', '2026-03-09 10:24:46'),
-(5, 1, 'เทสมิเตอร์', 'ชั้น 2', 'https://cdn-icons-png.flaticon.com/512/2833/2833778.png', '192.168.50.254', 502, 1, 'Online', 'mock', 0, 0, 0, '2026-03-09 09:02:24', '2026-03-09 10:24:46'),
+(1, 1, 'Main Meter (MDB)', 'ไม่ระบุ', 'default.png', '192.168.1.254', 502, 1, 'Offline', 'real', 0, 0, 1, '2026-03-06 03:00:00', NULL),
+(2, 2, 'Chiller Plant A', 'ไม่ระบุ', 'default.png', '192.168.1.255', 502, 1, 'Offline', 'real', 0, 0, 1, '2026-03-06 03:00:00', NULL),
+(3, 1, 'meter mpr-45s', 'ไม่ระบุ', 'dev_1772772564_828.jpg', '192.168.2.254', 502, 1, 'Online', 'mock', 0, 0, 1, '2026-03-06 03:51:23', '2026-03-10 02:47:19'),
+(5, 1, 'เทสมิเตอร์', 'ชั้น 2', 'https://cdn-icons-png.flaticon.com/512/1548/1548050.png', '192.168.50.254', 502, 1, 'Online', 'mock', 0, 0, 1, '2026-03-09 09:02:24', '2026-03-10 02:47:19'),
 (6, 2, 'aaa', 'AAAjj', 'https://cdn-icons-png.flaticon.com/512/15271/15271114.png', '192.168.75.60', 502, 20, 'Offline', 'real', 0, 0, 1, '2026-03-09 10:20:23', '2026-03-09 10:23:42');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `device_data_history`
+--
+
+CREATE TABLE `device_data_history` (
+  `id` int(11) NOT NULL,
+  `device_id` int(11) NOT NULL,
+  `value` float NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `device_data_history`
+--
+
+INSERT INTO `device_data_history` (`id`, `device_id`, `value`, `created_at`) VALUES
+(1, 5, 220, '2026-03-10 02:29:55'),
+(2, 3, 230, '2026-03-10 02:30:17'),
+(3, 5, 222, '2026-03-10 02:31:27'),
+(4, 5, 221, '2026-03-10 02:32:27'),
+(5, 5, 218, '2026-03-10 02:33:29'),
+(6, 5, 230, '2026-03-10 02:34:31'),
+(7, 5, 226, '2026-03-10 02:35:40'),
+(8, 5, 221, '2026-03-10 02:36:40'),
+(9, 5, 229, '2026-03-10 02:37:40'),
+(10, 5, 221, '2026-03-10 02:38:40'),
+(11, 5, 219, '2026-03-10 02:39:40'),
+(12, 5, 226, '2026-03-10 02:40:40'),
+(13, 5, 230, '2026-03-10 02:41:41');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `system_logs`
+--
+
+CREATE TABLE `system_logs` (
+  `id` int(11) NOT NULL,
+  `log_type` varchar(20) NOT NULL DEFAULT 'INFO',
+  `device_id` int(11) DEFAULT NULL,
+  `message` text NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -127,6 +175,7 @@ CREATE TABLE `users` (
   `id` int(11) NOT NULL,
   `username` varchar(50) NOT NULL,
   `password` varchar(255) NOT NULL,
+  `role` enum('Admin','Operator','Viewer') NOT NULL DEFAULT 'Admin',
   `profile_pic` varchar(255) DEFAULT 'default_avatar.png',
   `telegram_token` varchar(255) DEFAULT NULL,
   `telegram_chat_id` varchar(100) DEFAULT NULL,
@@ -137,8 +186,8 @@ CREATE TABLE `users` (
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `username`, `password`, `profile_pic`, `telegram_token`, `telegram_chat_id`, `created_at`) VALUES
-(1, 'adming', 'admin', 'user_1_1772768482.png', '8738827547:AAHpMvEWeAWywYn0qe8KuHhkjm4NAiw6KA0', '6979743598', '2026-03-06 03:00:00');
+INSERT INTO `users` (`id`, `username`, `password`, `role`, `profile_pic`, `telegram_token`, `telegram_chat_id`, `created_at`) VALUES
+(1, 'adming', 'admin', 'Admin', 'user_1_1772768482.png', '8738827547:AAHpMvEWeAWywYn0qe8KuHhkjm4NAiw6KA0', '6979743598', '2026-03-06 03:00:00');
 
 --
 -- Indexes for dumped tables
@@ -171,6 +220,18 @@ ALTER TABLE `devices`
   ADD KEY `category_id` (`category_id`);
 
 --
+-- Indexes for table `device_data_history`
+--
+ALTER TABLE `device_data_history`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `system_logs`
+--
+ALTER TABLE `system_logs`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `users`
 --
 ALTER TABLE `users`
@@ -185,7 +246,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `alert_logs`
 --
 ALTER TABLE `alert_logs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `categories`
@@ -204,6 +265,18 @@ ALTER TABLE `current_meter`
 --
 ALTER TABLE `devices`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT for table `device_data_history`
+--
+ALTER TABLE `device_data_history`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+
+--
+-- AUTO_INCREMENT for table `system_logs`
+--
+ALTER TABLE `system_logs`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `users`

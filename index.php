@@ -25,6 +25,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION['user_id'] = $row['id'];
             $_SESSION['username'] = $row['username'];
             $_SESSION['profile_pic'] = $row['profile_pic'];
+            // ⭐️ เก็บสิทธิ์ (Role) ลง Session
+            $_SESSION['role'] = $row['role']; 
 
             // 💾 ระบบจำชื่อผู้ใช้งาน (Keep Name) 30 วัน
             if (isset($_POST['keep_name'])) {
@@ -79,7 +81,6 @@ $fill_password = isset($_COOKIE['saved_password']) ? base64_decode($_COOKIE['sav
             border: 1px solid rgba(255,255,255,0.7); 
         }
         
-        /* CSS สำหรับปุ่ม Checkbox ให้ดู Modern */
         .custom-checkbox {
             appearance: none; background-color: #fff; margin: 0; font: inherit; color: currentColor;
             width: 1.15em; height: 1.15em; border: 2px solid #cbd5e1; border-radius: 0.25em;
@@ -93,7 +94,6 @@ $fill_password = isset($_COOKIE['saved_password']) ? base64_decode($_COOKIE['sav
         .custom-checkbox:checked { background-color: #3b82f6; border-color: #3b82f6; }
         .custom-checkbox:checked::before { transform: scale(1); }
 
-        /* 🎨 CSS สำหรับ Animation ก้อนสี Blob พื้นหลัง */
         @keyframes blob {
             0% { transform: translate(0px, 0px) scale(1); }
             33% { transform: translate(40px, -60px) scale(1.1); }
@@ -126,15 +126,6 @@ $fill_password = isset($_COOKIE['saved_password']) ? base64_decode($_COOKIE['sav
                     </div>
                     <h1 class="text-3xl font-bold tracking-tight text-slate-800 uppercase italic">PowerPulse <span class="text-blue-600 font-light">Pro</span></h1>
                     <p class="text-xs text-slate-500 tracking-[0.2em] uppercase mt-2 font-medium">BMS Authentication</p>
-                </div>
-
-                <div class="bg-blue-50/90 border border-blue-200/60 rounded-xl p-4 mb-6 flex items-start gap-3 backdrop-blur-sm">
-                    <i data-lucide="info" class="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0"></i>
-                    <div>
-                        <p class="text-sm text-blue-800 font-semibold mb-1">Demo Access / ทดสอบระบบ</p>
-                        <p class="text-xs text-blue-600">Username: <strong class="bg-white px-1.5 py-0.5 rounded shadow-sm border border-blue-100">admin</strong></p>
-                        <p class="text-xs text-blue-600 mt-1">Password: <strong class="bg-white px-1.5 py-0.5 rounded shadow-sm border border-blue-100">admin</strong></p>
-                    </div>
                 </div>
 
                 <?php if(!empty($error)): ?>
@@ -192,23 +183,16 @@ $fill_password = isset($_COOKIE['saved_password']) ? base64_decode($_COOKIE['sav
     </div>
 
     <script>
-        // โหลดไอคอนตอนเริ่มต้น
         lucide.createIcons();
 
-        // สคริปต์สำหรับสลับการแสดงรหัสผ่าน
         const togglePasswordBtn = document.getElementById('togglePasswordBtn');
         const passwordInput = document.getElementById('passwordInput');
         const eyeIcon = document.getElementById('eyeIcon');
 
         togglePasswordBtn.addEventListener('click', function () {
-            // สลับ type ระหว่าง password กับ text
             const isPassword = passwordInput.getAttribute('type') === 'password';
             passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
-            
-            // สลับไอคอนระหว่างตาเปิด (eye) กับตาปิด (eye-off)
             eyeIcon.setAttribute('data-lucide', isPassword ? 'eye-off' : 'eye');
-            
-            // สั่งให้ Lucide อัปเดตไอคอนใหม่
             lucide.createIcons();
         });
     </script>
